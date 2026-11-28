@@ -1,0 +1,290 @@
+{
+  "name": "zovo-log4j-logback-auditor",
+  "displayName": "Log4j2 & Logback Auditor",
+  "description": "Inspect log4j2.xml, log4j2.yaml, log4j2.properties and logback.xml files offline in VS Code: JNDI lookups, appenders, retention and PII patterns.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-log4j-logback-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-log4j-logback-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-log4j-logback-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "log4j",
+    "log4j2",
+    "logback",
+    "java",
+    "spring",
+    "logging",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-log4jlogback.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-log4jlogback.viewer",
+        "displayName": "Log4j2 & Logback Auditor",
+        "selector": [
+          { "filenamePattern": "log4j2.xml" },
+          { "filenamePattern": "log4j2-spring.xml" },
+          { "filenamePattern": "log4j2.yaml" },
+          { "filenamePattern": "log4j2.yml" },
+          { "filenamePattern": "log4j2.properties" },
+          { "filenamePattern": "logback.xml" },
+          { "filenamePattern": "logback-spring.xml" },
+          { "filenamePattern": "logback-test.xml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoLog4jLogback.openWith",
+        "title": "Open in Log4j2 & Logback Auditor",
+        "category": "Log4j2 & Logback Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoLog4jLogback.openSample",
+        "title": "Open the Sample Log4j2 Config",
+        "category": "Log4j2 & Logback Auditor"
+      },
+      {
+        "command": "zovoLog4jLogback.openWalkthrough",
+        "title": "Get Started",
+        "category": "Log4j2 & Logback Auditor"
+      },
+      {
+        "command": "zovoLog4jLogback.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Log4j2 & Logback Auditor"
+      },
+      {
+        "command": "zovoLog4jLogback.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Log4j2 & Logback Auditor"
+      },
+      {
+        "command": "zovoLog4jLogback.auditLog4jLogbackConfig",
+        "title": "Audit Log4j2 and Logback config (Pro, 1 free try)",
+        "category": "Log4j2 & Logback Auditor"
+      },
+      {
+        "command": "zovoLog4jLogback.diffLog4jLogbackConfig",
+        "title": "Compare two Java logging configs (Pro, 1 free try)",
+        "category": "Log4j2 & Logback Auditor"
+      },
+      {
+        "command": "zovoLog4jLogback.exportLog4jLogbackInventory",
+        "title": "Export Java logging config report (Pro, 1 free try)",
+        "category": "Log4j2 & Logback Auditor"
+      },
+      {
+        "command": "zovoLog4jLogback.zovoPro.auditLog4jLogbackConfig",
+        "title": "Zovo Pro: Audit Log4j2 and Logback config"
+      },
+      {
+        "command": "zovoLog4jLogback.zovoPro.diffLog4jLogbackConfig",
+        "title": "Zovo Pro: Compare two Java logging configs"
+      },
+      {
+        "command": "zovoLog4jLogback.zovoPro.exportLog4jLogbackInventory",
+        "title": "Zovo Pro: Export Java logging config report"
+      },
+      {
+        "command": "zovoLog4jLogback.zovoTitle.auditLog4jLogbackConfig",
+        "title": "Zovo Pro: Audit Log4j2 and Logback config"
+      },
+      {
+        "command": "zovoLog4jLogback.zovoTitle.diffLog4jLogbackConfig",
+        "title": "Zovo Pro: Compare two Java logging configs"
+      },
+      {
+        "command": "zovoLog4jLogback.zovoTitle.exportLog4jLogbackInventory",
+        "title": "Zovo Pro: Export Java logging config report"
+      },
+      {
+        "command": "zovoLog4jLogback.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLog4jLogback.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLog4jLogback.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLog4jLogback.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLog4jLogback.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLog4jLogback.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLog4jLogback.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoLog4jLogback.zovoTitle.auditLog4jLogbackConfig",
+          "when": "activeCustomEditorId == 'zovo-log4jlogback.viewer' && config.zovoLog4jLogback.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLog4jLogback.zovoTitle.diffLog4jLogbackConfig",
+          "when": "activeCustomEditorId == 'zovo-log4jlogback.viewer' && config.zovoLog4jLogback.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLog4jLogback.zovoTitle.exportLog4jLogbackInventory",
+          "when": "activeCustomEditorId == 'zovo-log4jlogback.viewer' && config.zovoLog4jLogback.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoLog4jLogback.openWith",
+          "when": "resourceFilename =~ /^(log4j2(-spring)?\\.(xml|ya?ml|properties)|logback(-spring|-test)?\\.xml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoLog4jLogback.zovoPro.auditLog4jLogbackConfig",
+          "when": "resourceFilename =~ /^(log4j2(-spring)?\\.(xml|ya?ml|properties)|logback(-spring|-test)?\\.xml)$/i && !explorerResourceIsFolder && config.zovoLog4jLogback.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLog4jLogback.zovoPro.diffLog4jLogbackConfig",
+          "when": "resourceFilename =~ /^(log4j2(-spring)?\\.(xml|ya?ml|properties)|logback(-spring|-test)?\\.xml)$/i && !explorerResourceIsFolder && config.zovoLog4jLogback.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLog4jLogback.zovoPro.exportLog4jLogbackInventory",
+          "when": "resourceFilename =~ /^(log4j2(-spring)?\\.(xml|ya?ml|properties)|logback(-spring|-test)?\\.xml)$/i && !explorerResourceIsFolder && config.zovoLog4jLogback.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoLog4jLogback.auditLog4jLogbackConfig", "when": "config.zovoLog4jLogback.showProTools" },
+        { "command": "zovoLog4jLogback.diffLog4jLogbackConfig", "when": "config.zovoLog4jLogback.showProTools" },
+        { "command": "zovoLog4jLogback.exportLog4jLogbackInventory", "when": "config.zovoLog4jLogback.showProTools" },
+        { "command": "zovoLog4jLogback.zovoPro.auditLog4jLogbackConfig", "when": "false" },
+        { "command": "zovoLog4jLogback.zovoPro.diffLog4jLogbackConfig", "when": "false" },
+        { "command": "zovoLog4jLogback.zovoPro.exportLog4jLogbackInventory", "when": "false" },
+        { "command": "zovoLog4jLogback.zovoTitle.auditLog4jLogbackConfig", "when": "false" },
+        { "command": "zovoLog4jLogback.zovoTitle.diffLog4jLogbackConfig", "when": "false" },
+        { "command": "zovoLog4jLogback.zovoTitle.exportLog4jLogbackInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Log4j2 & Logback Auditor",
+      "properties": {
+        "zovoLog4jLogback.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Log4j2 and Logback config files up to this size open in Log4j2 & Logback Auditor."
+        },
+        "zovoLog4jLogback.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed appenders, loggers, properties and findings shown on one page."
+        },
+        "zovoLog4jLogback.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoLog4jLogback.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Java logging config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoLog4jLogback.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.log4jlogback.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoLog4jLogback.start",
+        "title": "Get started with Log4j2 & Logback Auditor",
+        "description": "Inspect log4j2.xml, log4j2.yaml, log4j2.properties and logback.xml files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Java logging config",
+            "description": "Click any log4j2.xml, log4j2.yaml, log4j2.properties or logback.xml file in the Explorer, or run Open in Log4j2 & Logback Auditor.\n[Open the sample Log4j2 config](command:zovoLog4jLogback.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A log4j2.xml file open in the viewer showing appenders, loggers, retention settings and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoLog4jLogback.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

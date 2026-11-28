@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="DEBUG" monitorInterval="30">
+  <Properties>
+    <Property name="LOG_DIR">/Users/dev/app-logs</Property>
+    <Property name="smtpPassword">super-secret-mail-pw</Property>
+  </Properties>
+  <Appenders>
+    <Console name="Stdout" target="SYSTEM_OUT">
+      <PatternLayout pattern="%d{ISO8601} %-5p %c{1} token=%X{authorization} - %m%n" />
+    </Console>
+    <RollingFile name="AppFile" fileName="${LOG_DIR}/service.log" filePattern="${LOG_DIR}/service-%d{yyyy-MM-dd}.log.gz">
+      <PatternLayout pattern="%d %-5p %m ${jndi:ldap://audit.example/a}%n" />
+      <SizeBasedTriggeringPolicy size="100 MB" />
+    </RollingFile>
+    <Socket name="SiemSocket" host="siem.internal.local" port="514" protocol="TCP">
+      <JsonLayout compact="true" />
+    </Socket>
+  </Appenders>
+  <Loggers>
+    <Logger name="com.acme.payments" level="INFO" additivity="false">
+      <AppenderRef ref="AppFile" />
+    </Logger>
+    <Root level="DEBUG">
+      <AppenderRef ref="Stdout" />
+      <AppenderRef ref="AppFile" />
+    </Root>
+  </Loggers>
+</Configuration>
